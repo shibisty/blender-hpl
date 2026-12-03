@@ -1,0 +1,65 @@
+diff --git a/HPL2/core/include/graphics/Renderer.h b/HPL2/core/include/graphics/Renderer.h
+index 06933ac..c934132 100644
+--- a/HPL2/core/include/graphics/Renderer.h
++++ b/HPL2/core/include/graphics/Renderer.h
+@@ -201,7 +201,7 @@ namespace hpl {
+ 	class cRendererNodeSortFunc
+ 	{
+ 	public:
+-		bool operator()(iRenderableContainerNode* apNodeA, iRenderableContainerNode* apNodeB);
++		bool operator()(iRenderableContainerNode* apNodeA, iRenderableContainerNode* apNodeB) const;
+ 	};
+ 
+ 
+diff --git a/HPL2/core/include/gui/GuiSet.h b/HPL2/core/include/gui/GuiSet.h
+index a032fff..1c5cc33 100644
+--- a/HPL2/core/include/gui/GuiSet.h
++++ b/HPL2/core/include/gui/GuiSet.h
+@@ -97,7 +97,7 @@ namespace hpl {
+ 	class cGuiRenderObjectCompare
+ 	{
+ 	public:
+-		bool operator()(const cGuiRenderObject& aObjectA, const cGuiRenderObject& aObjectB);
++		bool operator()(const cGuiRenderObject& aObjectA, const cGuiRenderObject& aObjectB) const;
+ 	};
+ 
+ 	typedef std::multiset<cGuiRenderObject,cGuiRenderObjectCompare> tGuiRenderObjectSet;
+diff --git a/HPL2/core/include/input/InputTypes.h b/HPL2/core/include/input/InputTypes.h
+index 6a40b27..ff84466 100644
+--- a/HPL2/core/include/input/InputTypes.h
++++ b/HPL2/core/include/input/InputTypes.h
+@@ -447,7 +447,7 @@ namespace hpl {
+ 		cGamepadInputData(int alPadIndex, eGamepadInputType aType, int alInputId, float afInputValue) 
+ 			: mlPadIndex(alPadIndex), mInputType(aType), mlInputId(alInputId), mfInputValue(afInputValue) {}
+ 
+-		bool operator==(const cGamepadInputData& aData)
++		bool operator==(const cGamepadInputData& aData) const
+ 		{
+ 			return mlPadIndex==aData.mlPadIndex && mInputType==aData.mInputType && 
+ 				mlInputId==aData.mlInputId && mfInputValue==aData.mfInputValue;
+diff --git a/HPL2/core/sources/graphics/Renderer.cpp b/HPL2/core/sources/graphics/Renderer.cpp
+index ff40c5b..4fec4ac 100644
+--- a/HPL2/core/sources/graphics/Renderer.cpp
++++ b/HPL2/core/sources/graphics/Renderer.cpp
+@@ -87,7 +87,7 @@ namespace hpl {
+ 
+ 	//-----------------------------------------------------------------------
+ 
+-	bool cRendererNodeSortFunc::operator()(iRenderableContainerNode* apNodeA, iRenderableContainerNode* apNodeB)
++	bool cRendererNodeSortFunc::operator()(iRenderableContainerNode* apNodeA, iRenderableContainerNode* apNodeB) const
+ 	{
+ 		if(apNodeA->IsInsideView() != apNodeB->IsInsideView())
+ 		{
+diff --git a/HPL2/core/sources/gui/GuiSet.cpp b/HPL2/core/sources/gui/GuiSet.cpp
+index 778da9c..83a4f2c 100644
+--- a/HPL2/core/sources/gui/GuiSet.cpp
++++ b/HPL2/core/sources/gui/GuiSet.cpp
+@@ -101,7 +101,7 @@ namespace hpl {
+ 	//-----------------------------------------------------------------------
+ 	
+ 	bool cGuiRenderObjectCompare::operator()(	const cGuiRenderObject& aObjectA, 
+-												const cGuiRenderObject& aObjectB)
++												const cGuiRenderObject& aObjectB) const
+ 	{
+ 		//Z
+ 		float fZA = aObjectA.mvPos.z;

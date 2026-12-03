@@ -1,0 +1,29 @@
+[submodule "museum/hpl2-tdd"]
+	path = museum/hpl2-tdd
+	url = https://github.com/FrictionalGames/AmnesiaTheDarkDescent
+	shallow = true
+[submodule "museum/hpl2-amfp"]
+	path = museum/hpl2-amfp
+	url = https://github.com/FrictionalGames/AmnesiaAMachineForPigs
+	shallow = true
+[submodule "museum/hpl1"]
+	path = museum/hpl1
+	url = https://github.com/FrictionalGames/HPL1Engine
+	shallow = true
+[submodule "museum/penumbra"]
+	path = museum/penumbra
+	url = https://github.com/FrictionalGames/PenumbraOverture
+	shallow = true
+[submodule "museum/libs/angelscript-2.7.1b"]
+	path = museum/libs/angelscript-2.7.1b
+	url = https://github.com/m-amazirh/PenumbraOvertureBuildProject
+	shallow = true
+[submodule "museum/libs/newton-1.53"]
+	path = museum/libs/newton-1.53
+	url = https://github.com/RobQuistNL/GMNewton
+	shallow = true
+[submodule "museum/libs/sdl_image-1.2"]
+	path = museum/libs/sdl_image-1.2
+	url = https://github.com/libsdl-org/SDL_image
+	branch = SDL-1.2
+	shallow = true

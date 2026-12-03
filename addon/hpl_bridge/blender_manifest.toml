@@ -1,0 +1,17 @@
+schema_version = "1.0.0"
+
+id = "hpl_bridge"
+version = "0.1.6"
+name = "HPL Bridge"
+tagline = "Viewport and render through the original HPL engine renderers"
+maintainer = "blender-hpl"
+type = "add-on"
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+platforms = ["windows-x64"]
+
+[permissions]
+network = "Local TCP connection to the HPL host process (127.0.0.1)"
+files = "Launch the HPL host, write scene materials and textures for it, logs"

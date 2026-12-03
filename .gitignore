@@ -1,0 +1,9 @@
+runtime/
+build/
+deps/
+__pycache__/
+*.pyc
+*.zip
+*.log
+.xfer/
+*.blend1

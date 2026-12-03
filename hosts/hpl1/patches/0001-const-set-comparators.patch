@@ -1,0 +1,95 @@
+diff --git a/include/graphics/GraphicsDrawer.h b/include/graphics/GraphicsDrawer.h
+index f3b060a..97dfd19 100644
+--- a/include/graphics/GraphicsDrawer.h
++++ b/include/graphics/GraphicsDrawer.h
+@@ -54,7 +54,7 @@ namespace hpl {
+ 	class cGfxBufferCompare
+ 	{
+ 	public:
+-		bool operator()(const cGfxBufferObject& aObjectA,const cGfxBufferObject& aObjectB);
++		bool operator()(const cGfxBufferObject& aObjectA,const cGfxBufferObject& aObjectB) const;
+ 	};
+ 
+ 	typedef std::multiset<cGfxBufferObject,cGfxBufferCompare> tGfxBufferSet;
+diff --git a/include/graphics/Renderer2D.h b/include/graphics/Renderer2D.h
+index 6fe7ed9..074b152 100644
+--- a/include/graphics/Renderer2D.h
++++ b/include/graphics/Renderer2D.h
+@@ -48,14 +48,14 @@ namespace hpl {
+ 	class cRenderObject2DCompare
+ 	{
+ 	public:
+-		bool operator()(const cRenderObject2D &aObjectA,const cRenderObject2D &aObjectB);
++		bool operator()(const cRenderObject2D &aObjectA,const cRenderObject2D &aObjectB) const;
+ 	};
+ 
+ 	//For transparent objects
+ 	class cRenderTransObjectCompare
+ 	{
+ 	public:
+-		bool operator()(const cRenderObject2D &aObjectA,const cRenderObject2D &aObjectB);
++		bool operator()(const cRenderObject2D &aObjectA,const cRenderObject2D &aObjectB) const;
+ 	};
+ 
+ 	typedef std::multiset<cRenderObject2D,cRenderObject2DCompare> tRenderObjectSet;
+diff --git a/include/gui/GuiSet.h b/include/gui/GuiSet.h
+index d310cca..a7e09fe 100644
+--- a/include/gui/GuiSet.h
++++ b/include/gui/GuiSet.h
+@@ -73,7 +73,7 @@ namespace hpl {
+ 	class cGuiRenderObjectCompare
+ 	{
+ 	public:
+-		bool operator()(const cGuiRenderObject& aObjectA, const cGuiRenderObject& aObjectB);
++		bool operator()(const cGuiRenderObject& aObjectA, const cGuiRenderObject& aObjectB) const;
+ 	};
+ 
+ 	typedef std::multiset<cGuiRenderObject,cGuiRenderObjectCompare> tGuiRenderObjectSet;
+diff --git a/sources/graphics/GraphicsDrawer.cpp b/sources/graphics/GraphicsDrawer.cpp
+index acf2827..ebf85eb 100644
+--- a/sources/graphics/GraphicsDrawer.cpp
++++ b/sources/graphics/GraphicsDrawer.cpp
+@@ -74,7 +74,7 @@ namespace hpl {
+ 
+ 	//-----------------------------------------------------------------------
+ 
+-	bool cGfxBufferCompare::operator()(const cGfxBufferObject& aObjectA,const cGfxBufferObject& aObjectB)
++	bool cGfxBufferCompare::operator()(const cGfxBufferObject& aObjectA,const cGfxBufferObject& aObjectB) const
+ 	{
+ 		if(aObjectA.GetZ() != aObjectB.GetZ())
+ 		{
+diff --git a/sources/graphics/Renderer2D.cpp b/sources/graphics/Renderer2D.cpp
+index 8cfeb35..bdb0043 100644
+--- a/sources/graphics/Renderer2D.cpp
++++ b/sources/graphics/Renderer2D.cpp
+@@ -87,7 +87,7 @@ namespace hpl {
+ 
+ 	//-----------------------------------------------------------------------
+ 	////////////////////// RENDER OBJECT COMPARE ////////////////////////////
+-	bool cRenderObject2DCompare::operator()(const cRenderObject2D &aObjectA,const cRenderObject2D &aObjectB)
++	bool cRenderObject2DCompare::operator()(const cRenderObject2D &aObjectA,const cRenderObject2D &aObjectB) const
+ 	{
+ 		if(aObjectA.GetMaterial()->GetTexture(eMaterialTexture_Diffuse) !=
+ 			aObjectB.GetMaterial()->GetTexture(eMaterialTexture_Diffuse))
+@@ -115,7 +115,7 @@ namespace hpl {
+ 
+ 	////////////////////// TRANS RENDER OBJECT COMPARE ////////////////////////////
+ 
+-	bool cRenderTransObjectCompare::operator()(const cRenderObject2D &aObjectA,const cRenderObject2D &aObjectB)
++	bool cRenderTransObjectCompare::operator()(const cRenderObject2D &aObjectA,const cRenderObject2D &aObjectB) const
+ 	{
+ 		if(aObjectA.GetZ() != aObjectB.GetZ())
+ 		{
+diff --git a/sources/gui/GuiSet.cpp b/sources/gui/GuiSet.cpp
+index d77e9df..49cc970 100644
+--- a/sources/gui/GuiSet.cpp
++++ b/sources/gui/GuiSet.cpp
+@@ -64,7 +64,7 @@ namespace hpl {
+ 	//-----------------------------------------------------------------------
+ 
+ 	bool cGuiRenderObjectCompare::operator()(	const cGuiRenderObject& aObjectA,
+-												const cGuiRenderObject& aObjectB)
++												const cGuiRenderObject& aObjectB) const
+ 	{
+ 		//Z
+ 		float fZA = aObjectA.mvPos.z;

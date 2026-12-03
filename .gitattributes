@@ -1,0 +1,12 @@
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.patch -text
+
+# Git LFS: the test scene (Bistro) and its textures; README screenshots stay in plain git
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.fbx filter=lfs diff=lfs merge=lfs -text
+*.dds filter=lfs diff=lfs merge=lfs -text
+*.DDS filter=lfs diff=lfs merge=lfs -text
+*.hdr filter=lfs diff=lfs merge=lfs -text
+resources/**/*.tga filter=lfs diff=lfs merge=lfs -text
+resources/**/*.TGA filter=lfs diff=lfs merge=lfs -text
